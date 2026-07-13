@@ -1,0 +1,178 @@
+{
+  "site": {
+    "brandName": "Tamim",
+    "studioName": "Tamim Labs",
+    "title": "Tamim — Full Stack Web Designer & Developer Portfolio",
+    "description": "Tamim Labs | Full stack web designer and frontend developer portfolio. Blending deliberate motion, systems thinking, and polished craft.",
+    "email": "hello@tamilabs.com",
+    "location": "Berlin, Germany"
+  },
+  "hero": {
+    "eyebrow": "Full stack web designer • frontend developer",
+    "headline": "Designing interfaces that feel sculpted, calm, and unmistakably alive.",
+    "subheading": "I partner with founders and teams to shape product experiences with clear systems, thoughtful motion, and a premium visual language.",
+    "ctaMain": "View My Work",
+    "ctaMainHref": "#portfolio",
+    "ctaSecondary": "Start a Project",
+    "ctaSecondaryHref": "#contact",
+    "highlights": ["Product design", "Frontend systems", "Director-level polish"]
+  },
+  "about": {
+    "eyebrow": "About me",
+    "headline": "Building digital products with architecture, pace, and precision.",
+    "paragraphs": [
+      "As a full stack web designer, I create end-to-end digital experiences—from visual design through responsive frontend development. My work balances clear storytelling, practical performance, and elegantly considered motion.",
+      "I've spent the last eight years crafting products for startups, agencies, and ambitious founders who want their sites to feel like a true reflection of the work behind them."
+    ],
+    "facts": [
+      { "label": "Location", "value": "Berlin / Remote" },
+      { "label": "Availability", "value": "Open for select projects" },
+      { "label": "Active since", "value": "2018" }
+    ]
+  },
+  "skills": {
+    "eyebrow": "Capabilities",
+    "headline": "Crafted across strategy, interface, and implementation.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Web design",
+        "description": "Full stack visual design—from brand strategy through responsive web interfaces."
+      },
+      {
+        "number": "02",
+        "title": "UI & motion",
+        "description": "Refined interactions that bring rhythm to an interface without overwhelming it."
+      },
+      {
+        "number": "03",
+        "title": "Frontend development",
+        "description": "Responsive, performant builds shaped for real users and real business goals."
+      },
+      {
+        "number": "04",
+        "title": "Brand expression",
+        "description": "Visual language that feels confident, distinctive, and deeply considered."
+      }
+    ]
+  },
+  "services": [
+    {
+      "icon": "layout-template",
+      "title": "Web design",
+      "description": "Clear visual systems for launch sites, product stories, and personal brands."
+    },
+    {
+      "icon": "pen-tool",
+      "title": "UI/UX",
+      "description": "Thoughtful flows and interfaces that guide attention and reduce friction."
+    },
+    {
+      "icon": "code-2",
+      "title": "Frontend development",
+      "description": "Fast, responsive builds that carry your design language through to production."
+    },
+    {
+      "icon": "sparkles",
+      "title": "Motion direction",
+      "description": "Selective animation that feels earned and helps a product feel elevated."
+    }
+  ],
+  "portfolio": {
+    "eyebrow": "Selected work",
+    "headline": "Projects built to look sharp and perform with intention.",
+    "filters": ["All", "Brand", "Product", "Studio"],
+    "projects": [
+      {
+        "id": "project-1",
+        "category": "brand",
+        "image": "assets/images/project-1.svg",
+        "title": "Northstar Studio",
+        "description": "Editorial interface system with a restrained, premium rhythm.",
+        "tags": ["Brand", "Web"],
+        "demoUrl": "#",
+        "githubUrl": "#"
+      },
+      {
+        "id": "project-2",
+        "category": "product",
+        "image": "assets/images/project-2.svg",
+        "title": "Signal CRM",
+        "description": "Conversion-focused dashboard crafted for a modern sales team.",
+        "tags": ["Product", "Dashboard"],
+        "demoUrl": "#",
+        "githubUrl": "#"
+      },
+      {
+        "id": "project-3",
+        "category": "studio",
+        "image": "assets/images/project-3.svg",
+        "title": "Atelier Pixel",
+        "description": "A studio site combining editorial layouts and progression-driven motion.",
+        "tags": ["Studio", "Motion"],
+        "demoUrl": "#",
+        "githubUrl": "#"
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "headline": "Progress shaped by collaboration, precision, and momentum.",
+    "timeline": [
+      {
+        "year": "2024 — 2026",
+        "title": "Lead Product Designer",
+        "description": "Designing and shipping polished frontends for growth-stage products and teams."
+      },
+      {
+        "year": "2022 — 2024",
+        "title": "Senior Frontend Developer",
+        "description": "Built visual systems and production-ready interfaces for agency clients."
+      },
+      {
+        "year": "2020 — 2022",
+        "title": "UI/UX Developer",
+        "description": "Crafted user-focused interfaces and component libraries for digital products."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "headline": "Trusted by founders who want their work to feel elevated.",
+    "items": [
+      {
+        "quote": "Arlo brought immediate clarity to a complex product story. The result felt both refined and effortless.",
+        "name": "Mina Chen",
+        "role": "Founder",
+        "company": "Northstar"
+      },
+      {
+        "quote": "The site felt like a premium brand experience from the first scroll. Every motion choice had purpose.",
+        "name": "Owen Hart",
+        "role": "Creative Director",
+        "company": "Signal"
+      },
+      {
+        "quote": "We needed a precise, modern launch site — and it landed exactly where we wanted.",
+        "name": "Jules Rivera",
+        "role": "Managing Partner",
+        "company": "Atelier"
+      }
+    ]
+  },
+  "stats": [
+    { "value": 8, "label": "Years active" },
+    { "value": 64, "label": "Projects shipped" },
+    { "value": 41, "label": "Clients served" }
+  ],
+  "contact": {
+    "eyebrow": "Let's work together",
+    "headline": "Ready when your next launch needs presence and precision.",
+    "description": "I'm available for select freelance and in-house collaborations. Share a brief and I'll reply with a thoughtful next step.",
+    "socials": [
+      { "name": "Instagram", "url": "https://www.instagram.com" },
+      { "name": "Behance", "url": "https://www.behance.net" },
+      { "name": "GitHub", "url": "https://github.com" }
+    ]
+  }
+}

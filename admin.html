@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Tamim Labs Portfolio</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div id="password-gate" class="password-gate">
+      <div class="password-gate__card">
+        <h1>Admin Panel</h1>
+        <p class="password-gate__note">
+          ⚠️ <strong>Security note:</strong> This is a soft, client-side password gate. It offers
+          no real security — anyone with browser dev tools can bypass it. This page is unlinked
+          and marked noindex for obscurity only.
+        </p>
+        <form id="password-form">
+          <input
+            type="password"
+            id="admin-password"
+            placeholder="Enter password"
+            autocomplete="off"
+          />
+          <button type="submit">Unlock</button>
+        </form>
+        <p id="password-error" class="error-message"></p>
+      </div>
+    </div>
+
+    <div id="admin-panel" class="admin-panel hidden">
+      <header class="admin-header">
+        <h1>Content Management</h1>
+        <div class="admin-actions">
+          <button id="export-btn" class="admin-btn admin-btn--export">Export content.json</button>
+          <button id="logout-btn" class="admin-btn admin-btn--logout">Logout</button>
+        </div>
+      </header>
+
+      <div class="admin-container">
+        <nav class="admin-sidebar">
+          <button class="admin-nav-item is-active" data-tab="site">Site Settings</button>
+          <button class="admin-nav-item" data-tab="hero">Hero</button>
+          <button class="admin-nav-item" data-tab="about">About</button>
+          <button class="admin-nav-item" data-tab="skills">Skills</button>
+          <button class="admin-nav-item" data-tab="services">Services</button>
+          <button class="admin-nav-item" data-tab="portfolio">Portfolio</button>
+          <button class="admin-nav-item" data-tab="experience">Experience</button>
+          <button class="admin-nav-item" data-tab="testimonials">Testimonials</button>
+          <button class="admin-nav-item" data-tab="stats">Stats</button>
+          <button class="admin-nav-item" data-tab="contact">Contact</button>
+        </nav>
+
+        <main class="admin-content">
+          <!-- Site Settings Tab -->
+          <div class="admin-tab is-active" data-tab="site">
+            <h2>Site Settings</h2>
+            <div class="form-group">
+              <label>Brand Name</label>
+              <input type="text" name="site.brandName" />
+            </div>
+            <div class="form-group">
+              <label>Studio Name</label>
+              <input type="text" name="site.studioName" />
+            </div>
+            <div class="form-group">
+              <label>Page Title</label>
+              <input type="text" name="site.title" />
+            </div>
+            <div class="form-group">
+              <label>Meta Description</label>
+              <textarea name="site.description" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="site.email" />
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" name="site.location" />
+            </div>
+          </div>
+
+          <!-- Hero Tab -->
+          <div class="admin-tab" data-tab="hero">
+            <h2>Hero Section</h2>
+            <div class="form-group">
+              <label>Eyebrow</label>
+              <input type="text" name="hero.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Headline</label>
+              <textarea name="hero.headline" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Subheading</label>
+              <textarea name="hero.subheading" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Primary CTA Text</label>
+              <input type="text" name="hero.ctaMain" />
+            </div>
+            <div class="form-group">
+              <label>Secondary CTA Text</label>
+              <input type="text" name="hero.ctaSecondary" />
+            </div>
+            <div class="form-group">
+              <label>Highlights (comma-separated)</label>
+              <textarea name="hero.highlights" rows="2"></textarea>
+            </div>
+          </div>
+
+          <!-- About Tab -->
+          <div class="admin-tab" data-tab="about">
+            <h2>About Section</h2>
+            <div class="form-group">
+              <label>Eyebrow</label>
+              <input type="text" name="about.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Headline</label>
+              <textarea name="about.headline" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Paragraph 1</label>
+              <textarea name="about.paragraphs.0" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Paragraph 2</label>
+              <textarea name="about.paragraphs.1" rows="3"></textarea>
+            </div>
+            <div id="facts-container"></div>
+          </div>
+
+          <!-- Skills Tab -->
+          <div class="admin-tab" data-tab="skills">
+            <h2>Skills / Capabilities</h2>
+            <div class="form-group">
+              <label>Section Eyebrow</label>
+              <input type="text" name="skills.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Section Headline</label>
+              <textarea name="skills.headline" rows="2"></textarea>
+            </div>
+            <div id="skills-container"></div>
+            <button id="add-skill-btn" class="admin-btn admin-btn--secondary">+ Add Skill</button>
+          </div>
+
+          <!-- Services Tab -->
+          <div class="admin-tab" data-tab="services">
+            <h2>Services</h2>
+            <div id="services-container"></div>
+            <button id="add-service-btn" class="admin-btn admin-btn--secondary">+ Add Service</button>
+          </div>
+
+          <!-- Portfolio Tab -->
+          <div class="admin-tab" data-tab="portfolio">
+            <h2>Portfolio Projects</h2>
+            <div class="form-group">
+              <label>Section Eyebrow</label>
+              <input type="text" name="portfolio.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Section Headline</label>
+              <textarea name="portfolio.headline" rows="2"></textarea>
+            </div>
+            <div id="portfolio-container"></div>
+            <button id="add-project-btn" class="admin-btn admin-btn--secondary">+ Add Project</button>
+          </div>
+
+          <!-- Experience Tab -->
+          <div class="admin-tab" data-tab="experience">
+            <h2>Experience Timeline</h2>
+            <div class="form-group">
+              <label>Section Eyebrow</label>
+              <input type="text" name="experience.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Section Headline</label>
+              <textarea name="experience.headline" rows="2"></textarea>
+            </div>
+            <div id="experience-container"></div>
+            <button id="add-exp-btn" class="admin-btn admin-btn--secondary">+ Add Experience</button>
+          </div>
+
+          <!-- Testimonials Tab -->
+          <div class="admin-tab" data-tab="testimonials">
+            <h2>Testimonials</h2>
+            <div class="form-group">
+              <label>Section Eyebrow</label>
+              <input type="text" name="testimonials.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Section Headline</label>
+              <textarea name="testimonials.headline" rows="2"></textarea>
+            </div>
+            <div id="testimonials-container"></div>
+            <button id="add-testimonial-btn" class="admin-btn admin-btn--secondary">+ Add Testimonial</button>
+          </div>
+
+          <!-- Stats Tab -->
+          <div class="admin-tab" data-tab="stats">
+            <h2>Statistics</h2>
+            <div id="stats-container"></div>
+            <button id="add-stat-btn" class="admin-btn admin-btn--secondary">+ Add Stat</button>
+          </div>
+
+          <!-- Contact Tab -->
+          <div class="admin-tab" data-tab="contact">
+            <h2>Contact Section</h2>
+            <div class="form-group">
+              <label>Section Eyebrow</label>
+              <input type="text" name="contact.eyebrow" />
+            </div>
+            <div class="form-group">
+              <label>Section Headline</label>
+              <textarea name="contact.headline" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea name="contact.description" rows="3"></textarea>
+            </div>
+            <div id="socials-container"></div>
+            <button id="add-social-btn" class="admin-btn admin-btn--secondary">+ Add Social Link</button>
+          </div>
+        </main>
+
+        <aside class="admin-preview">
+          <h3>Live Preview</h3>
+          <p class="admin-preview__note">Site will refresh in this preview as you edit</p>
+          <div class="admin-preview__frame">
+            <iframe id="preview-frame" src="index.html"></iframe>
+          </div>
+        </aside>
+      </div>
+
+      <div class="admin-footer">
+        <p id="status-message" class="status-message"></p>
+      </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

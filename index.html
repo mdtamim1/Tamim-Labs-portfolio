@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tamim — Full Stack Web Designer & Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Tamim Labs | Full stack web designer and frontend developer portfolio. Blending deliberate motion, systems thinking, and polished craft."
+    />
+    <meta property="og:title" content="Tamim — Full Stack Web Designer & Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Premium dark portfolio featuring motion-rich storytelling and a refined, 3D-driven hero experience."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.386.0/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  </head>
+  <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__bar"></div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span class="brand__mark"></span>
+          <span>Tamim</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="button button--ghost button--desktop" href="assets/docs/cv.txt" download>
+          Download CV
+        </a>
+      </header>
+
+      <main>
+        <section class="hero section">
+          <div class="hero__content reveal">
+            <p class="eyebrow">Full stack web designer • frontend developer</p>
+            <h1>Designing interfaces that feel sculpted, calm, and unmistakably alive.</h1>
+            <p class="hero__lede">
+              I partner with founders and teams to shape product experiences with clear systems,
+              thoughtful motion, and a premium visual language.
+            </p>
+            <div class="hero__actions">
+              <a class="button" href="#portfolio">View My Work</a>
+              <a class="button button--ghost" href="#contact">Start a Project</a>
+            </div>
+            <ul class="hero__highlights" aria-label="Highlights">
+              <li>Product design</li>
+              <li>Frontend systems</li>
+              <li>Director-level polish</li>
+            </ul>
+          </div>
+
+          <div class="hero__visual reveal" aria-hidden="true">
+            <div class="hero__canvas-wrap">
+              <canvas id="three-scene"></canvas>
+              <div class="hero__glow"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section about" id="about">
+          <div class="about__media reveal">
+            <img src="assets/images/profile-portrait.svg" alt="Illustrated portrait of Tamim" />
+          </div>
+          <div class="about__content reveal">
+            <p class="eyebrow">About me</p>
+            <h2>Building digital products with architecture, pace, and precision.</h2>
+            <p>
+              <!-- TODO: replace with your content --> As a full stack web designer, I create end-to-end digital experiences—from visual design through responsive frontend development. My work balances clear storytelling, practical performance, and elegantly considered motion.
+            </p>
+            <p>
+              I’ve spent the last eight years crafting products for startups, agencies, and
+              ambitious founders who want their sites to feel like a true reflection of the work
+              behind them.
+            </p>
+            <div class="facts">
+              <div class="fact">
+                <span>Location</span>
+                <strong>Berlin / Remote</strong>
+              </div>
+              <div class="fact">
+                <span>Availability</span>
+                <strong>Open for select projects</strong>
+              </div>
+              <div class="fact">
+                <span>Active since</span>
+                <strong>2018</strong>
+              </div>
+            </div>
+            <a class="button button--ghost" href="assets/docs/cv.txt" download>Download CV</a>
+          </div>
+        </section>
+
+        <section class="section" id="skills">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Capabilities</p>
+            <h2>Crafted across strategy, interface, and implementation.</h2>
+          </div>
+          <div class="skills-grid">
+            <article class="card reveal">
+              <span class="card__number">01</span>
+              <h3>Web design</h3>
+              <p>Full stack visual design—from brand strategy through responsive web interfaces.</p>
+            </article>
+            <article class="card reveal">
+              <span class="card__number">02</span>
+              <h3>UI & motion</h3>
+              <p>Refined interactions that bring rhythm to an interface without overwhelming it.</p>
+            </article>
+            <article class="card reveal">
+              <span class="card__number">03</span>
+              <h3>Frontend development</h3>
+              <p>Responsive, performant builds shaped for real users and real business goals.</p>
+            </article>
+            <article class="card reveal">
+              <span class="card__number">04</span>
+              <h3>Brand expression</h3>
+              <p>Visual language that feels confident, distinctive, and deeply considered.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="services">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Services</p>
+            <h2>Focused support for ambitious digital launches.</h2>
+          </div>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <i data-lucide="layout-template"></i>
+              <h3>Web design</h3>
+              <p>Clear visual systems for launch sites, product stories, and personal brands.</p>
+            </article>
+            <article class="service-card reveal">
+              <i data-lucide="pen-tool"></i>
+              <h3>UI/UX</h3>
+              <p>Thoughtful flows and interfaces that guide attention and reduce friction.</p>
+            </article>
+            <article class="service-card reveal">
+              <i data-lucide="code-2"></i>
+              <h3>Frontend development</h3>
+              <p>Fast, responsive builds that carry your design language through to production.</p>
+            </article>
+            <article class="service-card reveal">
+              <i data-lucide="sparkles"></i>
+              <h3>Motion direction</h3>
+              <p>Selective animation that feels earned and helps a product feel elevated.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="portfolio">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects built to look sharp and perform with intention.</h2>
+          </div>
+
+          <div class="portfolio-toolbar reveal" role="tablist" aria-label="Portfolio filters">
+            <button class="filter is-active" data-filter="all">All</button>
+            <button class="filter" data-filter="brand">Brand</button>
+            <button class="filter" data-filter="product">Product</button>
+            <button class="filter" data-filter="studio">Studio</button>
+          </div>
+
+          <div class="portfolio-grid">
+            <article class="portfolio-card reveal" data-category="brand">
+              <img src="assets/images/project-1.svg" alt="Editorial portfolio concept preview" />
+              <div class="portfolio-card__content">
+                <div>
+                  <h3>Northstar Studio</h3>
+                  <p>Editorial interface system with a restrained, premium rhythm.</p>
+                </div>
+                <div class="portfolio-card__tags">
+                  <span>Brand</span>
+                  <span>Web</span>
+                </div>
+                <div class="portfolio-card__links">
+                  <a href="#" aria-label="View live demo">Live demo</a>
+                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="portfolio-card reveal" data-category="product">
+              <img src="assets/images/project-2.svg" alt="SaaS dashboard concept preview" />
+              <div class="portfolio-card__content">
+                <div>
+                  <h3>Signal CRM</h3>
+                  <p>Conversion-focused dashboard crafted for a modern sales team.</p>
+                </div>
+                <div class="portfolio-card__tags">
+                  <span>Product</span>
+                  <span>Dashboard</span>
+                </div>
+                <div class="portfolio-card__links">
+                  <a href="#" aria-label="View live demo">Live demo</a>
+                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="portfolio-card reveal" data-category="studio">
+              <img src="assets/images/project-3.svg" alt="Creative studio showcase preview" />
+              <div class="portfolio-card__content">
+                <div>
+                  <h3>Atelier Pixel</h3>
+                  <p>A studio site combining editorial layouts and progression-driven motion.</p>
+                </div>
+                <div class="portfolio-card__tags">
+                  <span>Studio</span>
+                  <span>Motion</span>
+                </div>
+                <div class="portfolio-card__links">
+                  <a href="#" aria-label="View live demo">Live demo</a>
+                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="experience">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Experience</p>
+            <h2>Progress shaped by collaboration, precision, and momentum.</h2>
+          </div>
+          <div class="timeline reveal">
+            <article class="timeline-entry">
+              <span class="timeline-entry__year">2024 — 2026</span>
+              <div>
+                <h3>Lead Product Designer</h3>
+                <p>Designing and shipping polished frontends for growth-stage products and teams.</p>
+              </div>
+            </article>
+            <article class="timeline-entry">
+              <span class="timeline-entry__year">2022 — 2024</span>
+              <div>
+                <h3>Senior Frontend Developer</h3>
+                <p>Built visual systems and production-ready interfaces for agency clients.</p>
+              </div>
+            </article>
+            <article class="timeline-entry">
+              <span class="timeline-entry__year">2020 — 2022</span>
+              <div>
+                <h3>UI/UX Developer</h3>
+                <p>Crafted user-focused interfaces and component libraries for digital products.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section testimonials-section">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Testimonials</p>
+            <h2>Trusted by founders who want their work to feel elevated.</h2>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="testimonial-track">
+              <article class="testimonial is-active">
+                <p>
+                  “Arlo brought immediate clarity to a complex product story. The result felt both
+                  refined and effortless.”
+                </p>
+                <div>
+                  <strong>Mina Chen</strong>
+                  <span>Founder, Northstar</span>
+                </div>
+              </article>
+              <article class="testimonial">
+                <p>
+                  “The site felt like a premium brand experience from the first scroll. Every motion
+                  choice had purpose.”
+                </p>
+                <div>
+                  <strong>Owen Hart</strong>
+                  <span>Creative Director, Signal</span>
+                </div>
+              </article>
+              <article class="testimonial">
+                <p>
+                  “We needed a precise, modern launch site — and it landed exactly where we wanted.”
+                </p>
+                <div>
+                  <strong>Jules Rivera</strong>
+                  <span>Managing Partner, Atelier</span>
+                </div>
+              </article>
+            </div>
+            <div class="testimonial-controls" aria-label="Testimonial carousel controls">
+              <button class="testimonial-nav" data-direction="prev" aria-label="Previous testimonial">
+                <i data-lucide="arrow-left"></i>
+              </button>
+              <div class="testimonial-dots" aria-label="Pagination"></div>
+              <button class="testimonial-nav" data-direction="next" aria-label="Next testimonial">
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section stats-section">
+          <div class="stat reveal">
+            <span class="stat__value" data-target="8">0</span>
+            <span class="stat__label">Years active</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__value" data-target="64">0</span>
+            <span class="stat__label">Projects shipped</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__value" data-target="41">0</span>
+            <span class="stat__label">Clients served</span>
+          </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+          <div class="contact-card reveal">
+            <div class="contact-card__content">
+              <p class="eyebrow">Let’s work together</p>
+              <h2>Ready when your next launch needs presence and precision.</h2>
+              <p>
+                <!-- TODO: replace with your content --> I’m available for select freelance and
+                in-house collaborations. Share a brief and I’ll reply with a thoughtful next step.
+              </p>
+              <ul class="contact-list">
+                <li><a href="mailto:hello@tamilabs.com">hello@tamilabs.com</a></li>
+                <li><span>Berlin, Germany</span></li>
+                <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              </ul>
+            </div>
+            <form class="contact-form">
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" placeholder="Your name" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="Your email" />
+              </label>
+              <label>
+                <span>Project brief</span>
+                <textarea name="message" rows="4" placeholder="Tell me a little about the work."></textarea>
+              </label>
+              <button class="button" type="submit">Send inquiry</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="brand" href="#top">
+          <span class="brand__mark"></span>
+          <span>Tamim</span>
+        </a>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#portfolio">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
+          <a href="https://www.behance.net" target="_blank" rel="noreferrer" aria-label="Behance">Behance</a>
+          <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">GitHub</a>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem;">© 2026 Tamim Labs. All rights reserved.</p>
+        <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+      </footer>
+    </div>
+
+    <script src="js/three-scene.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
