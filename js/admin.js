@@ -1,5 +1,5 @@
 // Admin Panel Logic
-const ADMIN_PASSWORD = 'admin'; // TODO: Change this to something secure
+const ADMIN_PASSWORD = 'TAMIM01905276822'; // TODO: Change this to something secure
 const STORAGE_KEY = 'admin_content';
 const AUTH_KEY = 'admin_authenticated';
 
