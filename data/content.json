@@ -37,22 +37,30 @@
       {
         "number": "01",
         "title": "Web design",
-        "description": "Full stack visual design—from brand strategy through responsive web interfaces."
+        "description": "Full stack visual design—from brand strategy through responsive web interfaces.",
+        "icon": "layout-template",
+        "tags": ["Figma", "Wireframing", "Systems"]
       },
       {
         "number": "02",
         "title": "UI & motion",
-        "description": "Refined interactions that bring rhythm to an interface without overwhelming it."
+        "description": "Refined interactions that bring rhythm to an interface without overwhelming it.",
+        "icon": "clock",
+        "tags": ["GSAP", "Framer", "CSS"]
       },
       {
         "number": "03",
         "title": "Frontend development",
-        "description": "Responsive, performant builds shaped for real users and real business goals."
+        "description": "Responsive, performant builds shaped for real users and real business goals.",
+        "icon": "code-2",
+        "tags": ["React", "Next.js", "TypeScript"]
       },
       {
         "number": "04",
         "title": "Brand expression",
-        "description": "Visual language that feels confident, distinctive, and deeply considered."
+        "description": "Visual language that feels confident, distinctive, and deeply considered.",
+        "icon": "star",
+        "tags": ["Identity", "Typography", "Color"]
       }
     ]
   },
@@ -60,22 +68,26 @@
     {
       "icon": "layout-template",
       "title": "Web design",
-      "description": "Clear visual systems for launch sites, product stories, and personal brands."
+      "description": "Clear visual systems for launch sites, product stories, and personal brands. Every pixel designed with intent and purpose.",
+      "list": ["Landing pages & portfolios", "Design systems", "Responsive layouts"]
     },
     {
       "icon": "pen-tool",
       "title": "UI/UX",
-      "description": "Thoughtful flows and interfaces that guide attention and reduce friction."
+      "description": "Thoughtful flows and interfaces that guide attention and reduce friction at every step.",
+      "list": []
     },
     {
       "icon": "code-2",
       "title": "Frontend development",
-      "description": "Fast, responsive builds that carry your design language through to production."
+      "description": "Fast, responsive builds that carry your design language through to production cleanly.",
+      "list": []
     },
     {
       "icon": "sparkles",
       "title": "Motion direction",
-      "description": "Selective animation that feels earned and helps a product feel elevated."
+      "description": "Selective animation that feels earned and helps a product feel elevated — not just animated.",
+      "list": []
     }
   ],
   "portfolio": {
@@ -122,17 +134,23 @@
       {
         "year": "2024 — 2026",
         "title": "Lead Product Designer",
-        "description": "Designing and shipping polished frontends for growth-stage products and teams."
+        "description": "Designing and shipping polished frontends for growth-stage products and teams. Leading design systems and cross-functional collaboration.",
+        "badge": "Current",
+        "skills": ["Figma", "React", "Design Systems"]
       },
       {
         "year": "2022 — 2024",
         "title": "Senior Frontend Developer",
-        "description": "Built visual systems and production-ready interfaces for agency clients."
+        "description": "Built visual systems and production-ready interfaces for agency clients. Specialized in motion-rich UI and performance optimization.",
+        "badge": "",
+        "skills": ["Next.js", "GSAP", "TypeScript"]
       },
       {
         "year": "2020 — 2022",
         "title": "UI/UX Developer",
-        "description": "Crafted user-focused interfaces and component libraries for digital products."
+        "description": "Crafted user-focused interfaces and component libraries for digital products across fintech, health, and e-commerce verticals.",
+        "badge": "",
+        "skills": ["Vue.js", "Figma", "CSS"]
       }
     ]
   },
@@ -141,7 +159,7 @@
     "headline": "Trusted by founders who want their work to feel elevated.",
     "items": [
       {
-        "quote": "Arlo brought immediate clarity to a complex product story. The result felt both refined and effortless.",
+        "quote": "Tamim brought immediate clarity to a complex product story. The result felt both refined and effortless.",
         "name": "Mina Chen",
         "role": "Founder",
         "company": "Northstar"
@@ -161,9 +179,9 @@
     ]
   },
   "stats": [
-    { "value": 8, "label": "Years active" },
-    { "value": 64, "label": "Projects shipped" },
-    { "value": 41, "label": "Clients served" }
+    { "value": 8, "label": "Years active", "suffix": "+" },
+    { "value": 64, "label": "Projects shipped", "suffix": "" },
+    { "value": 41, "label": "Clients served", "suffix": "" }
   ],
   "contact": {
     "eyebrow": "Let's work together",

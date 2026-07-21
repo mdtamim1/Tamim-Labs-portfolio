@@ -3,35 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tamim — Full Stack Web Designer & Developer Portfolio</title>
-    <meta
-      name="description"
-      content="Tamim Labs | Full stack web designer and frontend developer portfolio. Blending deliberate motion, systems thinking, and polished craft."
-    />
-    <meta property="og:title" content="Tamim — Full Stack Web Designer & Developer Portfolio" />
-    <meta
-      property="og:description"
-      content="Premium dark portfolio featuring motion-rich storytelling and a refined, 3D-driven hero experience."
-    />
+    <title>Tamim — Full Stack Web Designer &amp; Developer Portfolio</title>
+    <meta name="description" content="Tamim Labs | Full stack web designer and frontend developer portfolio. Blending deliberate motion, systems thinking, and polished craft." />
+    <meta property="og:title" content="Tamim — Full Stack Web Designer &amp; Developer Portfolio" />
+    <meta property="og:description" content="Premium dark portfolio featuring mouse-reactive spider-web 3D hero experience." />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.386.0/dist/umd/lucide.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   </head>
   <body>
+
+    <!-- Preloader -->
     <div class="preloader" aria-hidden="true">
-      <div class="preloader__bar"></div>
+      <div class="preloader__inner">
+        <span class="preloader__logo">TAMIM</span>
+        <div class="preloader__bar"></div>
+      </div>
     </div>
 
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
     <div class="site-shell">
+
+      <!-- ══ HEADER ══ -->
       <header class="site-header" id="top">
         <a class="brand" href="#top" aria-label="Go to top">
           <span class="brand__mark"></span>
@@ -39,9 +40,7 @@
         </a>
 
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
 
         <nav class="site-nav" aria-label="Main navigation">
@@ -52,54 +51,173 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <a class="button button--ghost button--desktop" href="assets/docs/cv.txt" download>
-          Download CV
-        </a>
+        <a class="button button--ghost button--desktop" href="assets/docs/cv.txt" download>Download CV</a>
       </header>
 
       <main>
-        <section class="hero section">
+
+        <!-- ══════════════════════════════════════════
+             HERO
+        ══════════════════════════════════════════ -->
+        <section class="hero section" id="hero">
           <div class="hero__content reveal">
-            <p class="eyebrow">Full stack web designer • frontend developer</p>
+
+            <!-- Status badge -->
+            <div class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Available for select projects
+            </div>
+
+            <p class="eyebrow">Full stack web designer • Frontend developer</p>
+
             <h1>Designing interfaces that feel sculpted, calm, and unmistakably alive.</h1>
-            <p class="hero__lede">
-              I partner with founders and teams to shape product experiences with clear systems,
-              thoughtful motion, and a premium visual language.
-            </p>
+
+            <p class="hero__lede">I partner with founders and teams to shape product experiences with clear systems, thoughtful motion, and a premium visual language.</p>
+
             <div class="hero__actions">
-              <a class="button" href="#portfolio">View My Work</a>
+              <a class="button" href="#portfolio">
+                <span>View My Work</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
               <a class="button button--ghost" href="#contact">Start a Project</a>
             </div>
+
             <ul class="hero__highlights" aria-label="Highlights">
               <li>Product design</li>
               <li>Frontend systems</li>
               <li>Director-level polish</li>
             </ul>
+
+            <!-- Floating tech stack strip -->
+            <div class="hero__stack">
+              <span class="hero__stack-label">Stack</span>
+              <div class="hero__stack-items">
+                <span>Figma</span><span>React</span><span>GSAP</span><span>Three.js</span><span>Next.js</span><span>Framer</span>
+              </div>
+            </div>
           </div>
 
           <div class="hero__visual reveal" aria-hidden="true">
             <div class="hero__canvas-wrap">
               <canvas id="three-scene"></canvas>
               <div class="hero__glow"></div>
+              <!-- Floating labels on canvas -->
+              <div class="hero__canvas-label hero__canvas-label--tl">Design System</div>
+              <div class="hero__canvas-label hero__canvas-label--br">v2.4 Live</div>
+            </div>
+
+            <!-- Side metrics -->
+            <div class="hero__metric-strip">
+              <div class="hero__metric">
+                <strong>8+</strong>
+                <span>Years</span>
+              </div>
+              <div class="hero__metric-divider"></div>
+              <div class="hero__metric">
+                <strong>64</strong>
+                <span>Projects</span>
+              </div>
+              <div class="hero__metric-divider"></div>
+              <div class="hero__metric">
+                <strong>41</strong>
+                <span>Clients</span>
+              </div>
             </div>
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             MARQUEE / TICKER
+        ══════════════════════════════════════════ -->
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track">
+            <span>Web Design</span><span class="marquee-dot">·</span>
+            <span>UI / UX</span><span class="marquee-dot">·</span>
+            <span>Frontend Development</span><span class="marquee-dot">·</span>
+            <span>Motion Design</span><span class="marquee-dot">·</span>
+            <span>Brand Systems</span><span class="marquee-dot">·</span>
+            <span>Design Tokens</span><span class="marquee-dot">·</span>
+            <span>Interaction Design</span><span class="marquee-dot">·</span>
+            <span>Web Design</span><span class="marquee-dot">·</span>
+            <span>UI / UX</span><span class="marquee-dot">·</span>
+            <span>Frontend Development</span><span class="marquee-dot">·</span>
+            <span>Motion Design</span><span class="marquee-dot">·</span>
+            <span>Brand Systems</span><span class="marquee-dot">·</span>
+            <span>Design Tokens</span><span class="marquee-dot">·</span>
+            <span>Interaction Design</span><span class="marquee-dot">·</span>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             ABOUT
+        ══════════════════════════════════════════ -->
         <section class="section about" id="about">
           <div class="about__media reveal">
-            <img src="assets/images/profile-portrait.svg" alt="Illustrated portrait of Tamim" />
+            <div class="about__img-wrap">
+              <canvas id="about-three-scene"></canvas>
+              <div class="about__img-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Top Designer
+              </div>
+            </div>
+
+            <!-- Floating skill pills -->
+            <div class="about__skill-cloud">
+              <span class="skill-pill skill-pill--lit">Figma</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill skill-pill--lit">GSAP</span>
+              <span class="skill-pill">Webflow</span>
+              <span class="skill-pill">Next.js</span>
+              <span class="skill-pill skill-pill--lit">Three.js</span>
+              <span class="skill-pill">Framer</span>
+              <span class="skill-pill">TypeScript</span>
+            </div>
           </div>
+
           <div class="about__content reveal">
             <p class="eyebrow">About me</p>
             <h2>Building digital products with architecture, pace, and precision.</h2>
-            <p>
-              <!-- TODO: replace with your content --> As a full stack web designer, I create end-to-end digital experiences—from visual design through responsive frontend development. My work balances clear storytelling, practical performance, and elegantly considered motion.
-            </p>
-            <p>
-              I’ve spent the last eight years crafting products for startups, agencies, and
-              ambitious founders who want their sites to feel like a true reflection of the work
-              behind them.
-            </p>
+
+            <p>As a full stack web designer, I create end-to-end digital experiences—from visual design through responsive frontend development. My work balances clear storytelling, practical performance, and elegantly considered motion.</p>
+
+            <p>I've spent the last eight years crafting products for startups, agencies, and ambitious founders who want their sites to feel like a true reflection of the work behind them.</p>
+
+            <!-- Expertise bars -->
+            <div class="expertise-bars">
+              <div class="expertise-bar">
+                <div class="expertise-bar__head">
+                  <span>Visual Design</span><span>98%</span>
+                </div>
+                <div class="expertise-bar__track">
+                  <div class="expertise-bar__fill" style="--w:98%"></div>
+                </div>
+              </div>
+              <div class="expertise-bar">
+                <div class="expertise-bar__head">
+                  <span>Frontend Dev</span><span>92%</span>
+                </div>
+                <div class="expertise-bar__track">
+                  <div class="expertise-bar__fill" style="--w:92%"></div>
+                </div>
+              </div>
+              <div class="expertise-bar">
+                <div class="expertise-bar__head">
+                  <span>Motion &amp; Interaction</span><span>95%</span>
+                </div>
+                <div class="expertise-bar__track">
+                  <div class="expertise-bar__fill" style="--w:95%"></div>
+                </div>
+              </div>
+              <div class="expertise-bar">
+                <div class="expertise-bar__head">
+                  <span>Brand Strategy</span><span>88%</span>
+                </div>
+                <div class="expertise-bar__track">
+                  <div class="expertise-bar__fill" style="--w:88%"></div>
+                </div>
+              </div>
+            </div>
+
             <div class="facts">
               <div class="fact">
                 <span>Location</span>
@@ -107,217 +225,365 @@
               </div>
               <div class="fact">
                 <span>Availability</span>
-                <strong>Open for select projects</strong>
+                <strong class="fact__available">
+                  <span class="fact__dot"></span>
+                  Open for select projects
+                </strong>
               </div>
               <div class="fact">
                 <span>Active since</span>
                 <strong>2018</strong>
               </div>
             </div>
+
             <a class="button button--ghost" href="assets/docs/cv.txt" download>Download CV</a>
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             CAPABILITIES
+        ══════════════════════════════════════════ -->
         <section class="section" id="skills">
           <div class="section-heading reveal">
             <p class="eyebrow">Capabilities</p>
             <h2>Crafted across strategy, interface, and implementation.</h2>
           </div>
-          <div class="skills-grid">
-            <article class="card reveal">
-              <span class="card__number">01</span>
-              <h3>Web design</h3>
-              <p>Full stack visual design—from brand strategy through responsive web interfaces.</p>
+
+          <div class="capabilities-grid">
+            <article class="cap-card reveal">
+              <div class="cap-card__num">01</div>
+              <div class="cap-card__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </div>
+              <h3>Web Design</h3>
+              <p>Full stack visual design — from brand strategy through responsive web interfaces built for clarity.</p>
+              <div class="cap-card__tags"><span>Figma</span><span>Wireframing</span><span>Systems</span></div>
             </article>
-            <article class="card reveal">
-              <span class="card__number">02</span>
-              <h3>UI & motion</h3>
-              <p>Refined interactions that bring rhythm to an interface without overwhelming it.</p>
+
+            <article class="cap-card reveal">
+              <div class="cap-card__num">02</div>
+              <div class="cap-card__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <h3>UI &amp; Motion</h3>
+              <p>Refined interactions that bring rhythm to an interface without overwhelming it with noise.</p>
+              <div class="cap-card__tags"><span>GSAP</span><span>Framer</span><span>CSS</span></div>
             </article>
-            <article class="card reveal">
-              <span class="card__number">03</span>
-              <h3>Frontend development</h3>
-              <p>Responsive, performant builds shaped for real users and real business goals.</p>
+
+            <article class="cap-card reveal">
+              <div class="cap-card__num">03</div>
+              <div class="cap-card__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3>Frontend Dev</h3>
+              <p>Responsive, performant builds shaped for real users and real business goals with clean code.</p>
+              <div class="cap-card__tags"><span>React</span><span>Next.js</span><span>TypeScript</span></div>
             </article>
-            <article class="card reveal">
-              <span class="card__number">04</span>
-              <h3>Brand expression</h3>
-              <p>Visual language that feels confident, distinctive, and deeply considered.</p>
+
+            <article class="cap-card reveal">
+              <div class="cap-card__num">04</div>
+              <div class="cap-card__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3>Brand Expression</h3>
+              <p>Visual language that feels confident, distinctive, and deeply considered at every touchpoint.</p>
+              <div class="cap-card__tags"><span>Identity</span><span>Typography</span><span>Color</span></div>
             </article>
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             SERVICES
+        ══════════════════════════════════════════ -->
         <section class="section" id="services">
           <div class="section-heading reveal">
             <p class="eyebrow">Services</p>
             <h2>Focused support for ambitious digital launches.</h2>
           </div>
-          <div class="services-grid">
-            <article class="service-card reveal">
-              <i data-lucide="layout-template"></i>
-              <h3>Web design</h3>
-              <p>Clear visual systems for launch sites, product stories, and personal brands.</p>
+
+          <div class="services-bento">
+
+            <!-- Large card -->
+            <article class="svc-card svc-card--large reveal">
+              <div class="svc-card__top">
+                <div class="svc-card__icon-wrap">
+                  <i data-lucide="layout-template"></i>
+                </div>
+                <span class="svc-card__num">01</span>
+              </div>
+              <h3>Web Design</h3>
+              <p>Clear visual systems for launch sites, product stories, and personal brands. Every pixel designed with intent and purpose.</p>
+              <ul class="svc-card__list">
+                <li>Landing pages &amp; portfolios</li>
+                <li>Design systems</li>
+                <li>Responsive layouts</li>
+              </ul>
+              <div class="svc-card__cta">
+                <a href="#contact">Start a project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
             </article>
-            <article class="service-card reveal">
-              <i data-lucide="pen-tool"></i>
-              <h3>UI/UX</h3>
-              <p>Thoughtful flows and interfaces that guide attention and reduce friction.</p>
+
+            <!-- Medium card -->
+            <article class="svc-card reveal">
+              <div class="svc-card__top">
+                <div class="svc-card__icon-wrap">
+                  <i data-lucide="pen-tool"></i>
+                </div>
+                <span class="svc-card__num">02</span>
+              </div>
+              <h3>UI / UX</h3>
+              <p>Thoughtful flows and interfaces that guide attention and reduce friction at every step.</p>
+              <div class="svc-card__cta">
+                <a href="#contact">Get started <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
             </article>
-            <article class="service-card reveal">
-              <i data-lucide="code-2"></i>
-              <h3>Frontend development</h3>
-              <p>Fast, responsive builds that carry your design language through to production.</p>
+
+            <!-- Medium card -->
+            <article class="svc-card reveal">
+              <div class="svc-card__top">
+                <div class="svc-card__icon-wrap">
+                  <i data-lucide="code-2"></i>
+                </div>
+                <span class="svc-card__num">03</span>
+              </div>
+              <h3>Frontend Dev</h3>
+              <p>Fast, responsive builds that carry your design language through to production cleanly.</p>
+              <div class="svc-card__cta">
+                <a href="#contact">Get started <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
             </article>
-            <article class="service-card reveal">
-              <i data-lucide="sparkles"></i>
-              <h3>Motion direction</h3>
-              <p>Selective animation that feels earned and helps a product feel elevated.</p>
+
+            <!-- Wide accent card -->
+            <article class="svc-card svc-card--accent reveal">
+              <div class="svc-card__top">
+                <div class="svc-card__icon-wrap">
+                  <i data-lucide="sparkles"></i>
+                </div>
+                <span class="svc-card__num">04</span>
+              </div>
+              <h3>Motion Direction</h3>
+              <p>Selective animation that feels earned and helps a product feel elevated — not just animated.</p>
+              <div class="svc-card__cta">
+                <a href="#contact">Get started <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+              </div>
             </article>
+
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             PORTFOLIO
+        ══════════════════════════════════════════ -->
         <section class="section" id="portfolio">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Selected work</p>
-            <h2>Projects built to look sharp and perform with intention.</h2>
-          </div>
-
-          <div class="portfolio-toolbar reveal" role="tablist" aria-label="Portfolio filters">
-            <button class="filter is-active" data-filter="all">All</button>
-            <button class="filter" data-filter="brand">Brand</button>
-            <button class="filter" data-filter="product">Product</button>
-            <button class="filter" data-filter="studio">Studio</button>
+          <div class="portfolio-header reveal">
+            <div>
+              <p class="eyebrow">Selected work</p>
+              <h2>Projects built to look sharp and perform with intention.</h2>
+            </div>
+            <div class="portfolio-toolbar" role="tablist" aria-label="Portfolio filters">
+              <button class="filter is-active" data-filter="all">All</button>
+              <button class="filter" data-filter="brand">Brand</button>
+              <button class="filter" data-filter="product">Product</button>
+              <button class="filter" data-filter="studio">Studio</button>
+            </div>
           </div>
 
           <div class="portfolio-grid">
             <article class="portfolio-card reveal" data-category="brand">
-              <img src="assets/images/project-1.svg" alt="Editorial portfolio concept preview" />
+              <div class="portfolio-card__thumb">
+                <img src="assets/images/project-1.svg" alt="Northstar Studio preview" />
+                <div class="portfolio-card__overlay">
+                  <a href="#" class="portfolio-card__view-btn" aria-label="View live demo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live demo
+                  </a>
+                </div>
+              </div>
               <div class="portfolio-card__content">
-                <div>
-                  <h3>Northstar Studio</h3>
-                  <p>Editorial interface system with a restrained, premium rhythm.</p>
+                <div class="portfolio-card__meta">
+                  <span class="portfolio-card__cat">Brand</span>
+                  <a href="#" class="portfolio-card__gh" aria-label="GitHub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </a>
                 </div>
+                <h3>Northstar Studio</h3>
+                <p>Editorial interface system with a restrained, premium rhythm.</p>
                 <div class="portfolio-card__tags">
-                  <span>Brand</span>
-                  <span>Web</span>
-                </div>
-                <div class="portfolio-card__links">
-                  <a href="#" aria-label="View live demo">Live demo</a>
-                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                  <span>Brand</span><span>Web</span>
                 </div>
               </div>
             </article>
 
             <article class="portfolio-card reveal" data-category="product">
-              <img src="assets/images/project-2.svg" alt="SaaS dashboard concept preview" />
+              <div class="portfolio-card__thumb">
+                <img src="assets/images/project-2.svg" alt="Signal CRM preview" />
+                <div class="portfolio-card__overlay">
+                  <a href="#" class="portfolio-card__view-btn" aria-label="View live demo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live demo
+                  </a>
+                </div>
+              </div>
               <div class="portfolio-card__content">
-                <div>
-                  <h3>Signal CRM</h3>
-                  <p>Conversion-focused dashboard crafted for a modern sales team.</p>
+                <div class="portfolio-card__meta">
+                  <span class="portfolio-card__cat">Product</span>
+                  <a href="#" class="portfolio-card__gh" aria-label="GitHub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </a>
                 </div>
+                <h3>Signal CRM</h3>
+                <p>Conversion-focused dashboard crafted for a modern sales team.</p>
                 <div class="portfolio-card__tags">
-                  <span>Product</span>
-                  <span>Dashboard</span>
-                </div>
-                <div class="portfolio-card__links">
-                  <a href="#" aria-label="View live demo">Live demo</a>
-                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                  <span>Product</span><span>Dashboard</span>
                 </div>
               </div>
             </article>
 
             <article class="portfolio-card reveal" data-category="studio">
-              <img src="assets/images/project-3.svg" alt="Creative studio showcase preview" />
+              <div class="portfolio-card__thumb">
+                <img src="assets/images/project-3.svg" alt="Atelier Pixel preview" />
+                <div class="portfolio-card__overlay">
+                  <a href="#" class="portfolio-card__view-btn" aria-label="View live demo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Live demo
+                  </a>
+                </div>
+              </div>
               <div class="portfolio-card__content">
-                <div>
-                  <h3>Atelier Pixel</h3>
-                  <p>A studio site combining editorial layouts and progression-driven motion.</p>
+                <div class="portfolio-card__meta">
+                  <span class="portfolio-card__cat">Studio</span>
+                  <a href="#" class="portfolio-card__gh" aria-label="GitHub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </a>
                 </div>
+                <h3>Atelier Pixel</h3>
+                <p>A studio site combining editorial layouts and progression-driven motion.</p>
                 <div class="portfolio-card__tags">
-                  <span>Studio</span>
-                  <span>Motion</span>
-                </div>
-                <div class="portfolio-card__links">
-                  <a href="#" aria-label="View live demo">Live demo</a>
-                  <a href="#" aria-label="Open GitHub">GitHub</a>
+                  <span>Studio</span><span>Motion</span>
                 </div>
               </div>
             </article>
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             EXPERIENCE
+        ══════════════════════════════════════════ -->
         <section class="section" id="experience">
           <div class="section-heading reveal">
             <p class="eyebrow">Experience</p>
             <h2>Progress shaped by collaboration, precision, and momentum.</h2>
           </div>
-          <div class="timeline reveal">
-            <article class="timeline-entry">
-              <span class="timeline-entry__year">2024 — 2026</span>
-              <div>
-                <h3>Lead Product Designer</h3>
-                <p>Designing and shipping polished frontends for growth-stage products and teams.</p>
+
+          <div class="timeline">
+            <article class="timeline-entry reveal">
+              <div class="timeline-entry__left">
+                <span class="timeline-entry__year">2024 — 2026</span>
+                <div class="timeline-entry__dot"></div>
+              </div>
+              <div class="timeline-entry__right">
+                <div class="timeline-entry__header">
+                  <h3>Lead Product Designer</h3>
+                  <span class="timeline-entry__badge">Current</span>
+                </div>
+                <p>Designing and shipping polished frontends for growth-stage products and teams. Leading design systems and cross-functional collaboration.</p>
+                <div class="timeline-entry__skills">
+                  <span>Figma</span><span>React</span><span>Design Systems</span>
+                </div>
               </div>
             </article>
-            <article class="timeline-entry">
-              <span class="timeline-entry__year">2022 — 2024</span>
-              <div>
-                <h3>Senior Frontend Developer</h3>
-                <p>Built visual systems and production-ready interfaces for agency clients.</p>
+
+            <article class="timeline-entry reveal">
+              <div class="timeline-entry__left">
+                <span class="timeline-entry__year">2022 — 2024</span>
+                <div class="timeline-entry__dot"></div>
+              </div>
+              <div class="timeline-entry__right">
+                <div class="timeline-entry__header">
+                  <h3>Senior Frontend Developer</h3>
+                </div>
+                <p>Built visual systems and production-ready interfaces for agency clients. Specialized in motion-rich UI and performance optimization.</p>
+                <div class="timeline-entry__skills">
+                  <span>Next.js</span><span>GSAP</span><span>TypeScript</span>
+                </div>
               </div>
             </article>
-            <article class="timeline-entry">
-              <span class="timeline-entry__year">2020 — 2022</span>
-              <div>
-                <h3>UI/UX Developer</h3>
-                <p>Crafted user-focused interfaces and component libraries for digital products.</p>
+
+            <article class="timeline-entry reveal">
+              <div class="timeline-entry__left">
+                <span class="timeline-entry__year">2020 — 2022</span>
+                <div class="timeline-entry__dot"></div>
+              </div>
+              <div class="timeline-entry__right">
+                <div class="timeline-entry__header">
+                  <h3>UI/UX Developer</h3>
+                </div>
+                <p>Crafted user-focused interfaces and component libraries for digital products across fintech, health, and e-commerce verticals.</p>
+                <div class="timeline-entry__skills">
+                  <span>Vue.js</span><span>Figma</span><span>CSS</span>
+                </div>
               </div>
             </article>
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             TESTIMONIALS
+        ══════════════════════════════════════════ -->
         <section class="section testimonials-section">
           <div class="section-heading reveal">
             <p class="eyebrow">Testimonials</p>
             <h2>Trusted by founders who want their work to feel elevated.</h2>
           </div>
+
           <div class="testimonial-card reveal">
             <div class="testimonial-track">
               <article class="testimonial is-active">
-                <p>
-                  “Arlo brought immediate clarity to a complex product story. The result felt both
-                  refined and effortless.”
-                </p>
-                <div>
-                  <strong>Mina Chen</strong>
-                  <span>Founder, Northstar</span>
+                <div class="testimonial__quote-mark">"</div>
+                <p>"Arlo brought immediate clarity to a complex product story. The result felt both refined and effortless."</p>
+                <div class="testimonial__author">
+                  <div class="testimonial__avatar">MC</div>
+                  <div>
+                    <strong>Mina Chen</strong>
+                    <span>Founder, Northstar</span>
+                  </div>
                 </div>
               </article>
+
               <article class="testimonial">
-                <p>
-                  “The site felt like a premium brand experience from the first scroll. Every motion
-                  choice had purpose.”
-                </p>
-                <div>
-                  <strong>Owen Hart</strong>
-                  <span>Creative Director, Signal</span>
+                <div class="testimonial__quote-mark">"</div>
+                <p>"The site felt like a premium brand experience from the first scroll. Every motion choice had purpose."</p>
+                <div class="testimonial__author">
+                  <div class="testimonial__avatar">OH</div>
+                  <div>
+                    <strong>Owen Hart</strong>
+                    <span>Creative Director, Signal</span>
+                  </div>
                 </div>
               </article>
+
               <article class="testimonial">
-                <p>
-                  “We needed a precise, modern launch site — and it landed exactly where we wanted.”
-                </p>
-                <div>
-                  <strong>Jules Rivera</strong>
-                  <span>Managing Partner, Atelier</span>
+                <div class="testimonial__quote-mark">"</div>
+                <p>"We needed a precise, modern launch site — and it landed exactly where we wanted."</p>
+                <div class="testimonial__author">
+                  <div class="testimonial__avatar">JR</div>
+                  <div>
+                    <strong>Jules Rivera</strong>
+                    <span>Managing Partner, Atelier</span>
+                  </div>
                 </div>
               </article>
             </div>
+
             <div class="testimonial-controls" aria-label="Testimonial carousel controls">
               <button class="testimonial-nav" data-direction="prev" aria-label="Previous testimonial">
                 <i data-lucide="arrow-left"></i>
               </button>
-              <div class="testimonial-dots" aria-label="Pagination"></div>
+              <div class="testimonial-dots" aria-label="Pagination">
+                <button class="is-active" aria-label="Go to testimonial 1"></button>
+                <button aria-label="Go to testimonial 2"></button>
+                <button aria-label="Go to testimonial 3"></button>
+              </div>
               <button class="testimonial-nav" data-direction="next" aria-label="Next testimonial">
                 <i data-lucide="arrow-right"></i>
               </button>
@@ -325,9 +591,13 @@
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             STATS
+        ══════════════════════════════════════════ -->
         <section class="section stats-section">
           <div class="stat reveal">
             <span class="stat__value" data-target="8">0</span>
+            <span class="stat__sup">+</span>
             <span class="stat__label">Years active</span>
           </div>
           <div class="stat reveal">
@@ -340,40 +610,78 @@
           </div>
         </section>
 
+        <!-- ══════════════════════════════════════════
+             CONTACT
+        ══════════════════════════════════════════ -->
         <section class="section contact-section" id="contact">
           <div class="contact-card reveal">
             <div class="contact-card__content">
-              <p class="eyebrow">Let’s work together</p>
+              <p class="eyebrow">Let's work together</p>
               <h2>Ready when your next launch needs presence and precision.</h2>
-              <p>
-                <!-- TODO: replace with your content --> I’m available for select freelance and
-                in-house collaborations. Share a brief and I’ll reply with a thoughtful next step.
-              </p>
+              <p>I'm available for select freelance and in-house collaborations. Share a brief and I'll reply with a thoughtful next step.</p>
+
               <ul class="contact-list">
-                <li><a href="mailto:hello@tamilabs.com">hello@tamilabs.com</a></li>
-                <li><span>Berlin, Germany</span></li>
-                <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                <li>
+                  <span class="contact-list__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <a href="mailto:hello@tamilabs.com">hello@tamilabs.com</a>
+                </li>
+                <li>
+                  <span class="contact-list__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span>Berlin, Germany</span>
+                </li>
+                <li>
+                  <span class="contact-list__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                  </span>
+                  <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+                </li>
+                <li>
+                  <span class="contact-list__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </span>
+                  <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                </li>
               </ul>
             </div>
-            <form class="contact-form">
+
+            <form class="contact-form" id="contact-form">
               <label>
                 <span>Name</span>
-                <input type="text" name="name" placeholder="Your name" />
+                <input type="text" name="name" placeholder="Your full name" autocomplete="name" required />
               </label>
               <label>
                 <span>Email</span>
-                <input type="email" name="email" placeholder="Your email" />
+                <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+              </label>
+              <label>
+                <span>Budget</span>
+                <select name="budget">
+                  <option value="" disabled selected>Select a range</option>
+                  <option value="small">$1k – $5k</option>
+                  <option value="medium">$5k – $15k</option>
+                  <option value="large">$15k – $50k</option>
+                  <option value="enterprise">$50k+</option>
+                </select>
               </label>
               <label>
                 <span>Project brief</span>
-                <textarea name="message" rows="4" placeholder="Tell me a little about the work."></textarea>
+                <textarea name="message" rows="4" placeholder="Tell me about the project — the goals, scope, and timeline you have in mind." required></textarea>
               </label>
-              <button class="button" type="submit">Send inquiry</button>
+              <button class="button" type="submit" id="contact-submit">
+                <span>Send inquiry</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
             </form>
           </div>
         </section>
+
       </main>
 
+      <!-- ══ FOOTER ══ -->
       <footer class="site-footer">
         <a class="brand" href="#top">
           <span class="brand__mark"></span>
@@ -385,17 +693,66 @@
           <a href="#contact">Contact</a>
         </div>
         <div class="footer-socials">
-          <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
-          <a href="https://www.behance.net" target="_blank" rel="noreferrer" aria-label="Behance">Behance</a>
-          <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">GitHub</a>
+          <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.behance.net" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
         </div>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem;">© 2026 Tamim Labs. All rights reserved.</p>
+        <p class="footer-copy">© 2026 Tamim Labs. All rights reserved.</p>
         <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
       </footer>
-    </div>
 
+    </div><!-- /site-shell -->
+
+    <script src="js/bg-scene.js"></script>
     <script src="js/three-scene.js"></script>
+    <script src="js/about-scene.js"></script>
     <script src="js/animations.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=3"></script>
+    <script>
+      // Cursor glow
+      const cursorGlow = document.getElementById('cursor-glow');
+      if (cursorGlow) {
+        window.addEventListener('mousemove', e => {
+          cursorGlow.style.left = e.clientX + 'px';
+          cursorGlow.style.top  = e.clientY + 'px';
+        });
+        window.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
+        window.addEventListener('mouseenter', () => { cursorGlow.style.opacity = '1'; });
+      }
+
+      // Contact form
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const btn = document.getElementById('contact-submit');
+          if (btn) {
+            btn.innerHTML = '<span>Message sent ✓</span>';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+          }
+        });
+      }
+
+      // Expertise bar animation on scroll
+      const bars = document.querySelectorAll('.expertise-bar__fill');
+      const barObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.style.getPropertyValue('--w') || '0%';
+            barObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      bars.forEach(bar => {
+        bar.style.width = '0%';
+        barObserver.observe(bar);
+      });
+
+      // Scroll spy for nav
+      window.addEventListener('scroll', () => {
+        document.body.classList.toggle('scrolled', window.scrollY > 16);
+      });
+    </script>
   </body>
 </html>

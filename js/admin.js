@@ -59,7 +59,7 @@ function setupAdminPanel() {
       document.querySelectorAll('.admin-nav-item').forEach((b) => b.classList.remove('is-active'));
       document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('is-active'));
       btn.classList.add('is-active');
-      document.querySelector(`[data-tab="${tab}"]`).classList.add('is-active');
+      document.querySelector(`.admin-tab[data-tab="${tab}"]`).classList.add('is-active');
     });
   });
 
@@ -75,8 +75,13 @@ function setupAdminPanel() {
 
 async function loadAdminContent() {
   try {
-    const response = await fetch('data/content.json');
-    contentData = await response.json();
+    const localData = localStorage.getItem(STORAGE_KEY);
+    if (localData) {
+      contentData = JSON.parse(localData);
+    } else {
+      const response = await fetch('data/content.json');
+      contentData = await response.json();
+    }
     renderAdminForms();
     setupFormListeners();
     restoreFormValues();
@@ -117,11 +122,15 @@ function renderAdminForms() {
       div.innerHTML = `
         <div class="item-block__header">
           <span class="item-block__title">Skill ${i + 1}</span>
-          <button class="item-block__remove" onclick="removeItem('skills', ${i})">Remove</button>
+          <button class="item-block__remove" onclick="removeItem('skills.items', ${i})">Remove</button>
         </div>
         <div class="form-group">
           <label>Number</label>
           <input type="text" name="skills.items.${i}.number" value="${skill.number}" />
+        </div>
+        <div class="form-group">
+          <label>Icon (lucide name)</label>
+          <input type="text" name="skills.items.${i}.icon" value="${skill.icon || ''}" />
         </div>
         <div class="form-group">
           <label>Title</label>
@@ -130,6 +139,10 @@ function renderAdminForms() {
         <div class="form-group">
           <label>Description</label>
           <textarea name="skills.items.${i}.description" rows="2">${skill.description}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Tags (comma-separated)</label>
+          <input type="text" name="skills.items.${i}.tags" value="${(skill.tags || []).join(', ')}" />
         </div>
       `;
       skillsContainer.appendChild(div);
@@ -159,6 +172,10 @@ function renderAdminForms() {
         <div class="form-group">
           <label>Description</label>
           <textarea name="services.${i}.description" rows="2">${service.description}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Bullet Points (comma-separated)</label>
+          <input type="text" name="services.${i}.list" value="${(service.list || []).join(', ')}" />
         </div>
       `;
       servicesContainer.appendChild(div);
@@ -234,6 +251,14 @@ function renderAdminForms() {
           <label>Description</label>
           <textarea name="experience.timeline.${i}.description" rows="2">${exp.description}</textarea>
         </div>
+        <div class="form-group">
+          <label>Badge (e.g. Current)</label>
+          <input type="text" name="experience.timeline.${i}.badge" value="${exp.badge || ''}" />
+        </div>
+        <div class="form-group">
+          <label>Skills / Tech Used (comma-separated)</label>
+          <input type="text" name="experience.timeline.${i}.skills" value="${(exp.skills || []).join(', ')}" />
+        </div>
       `;
       expContainer.appendChild(div);
     });
@@ -292,6 +317,10 @@ function renderAdminForms() {
           <label>Label</label>
           <input type="text" name="stats.${i}.label" value="${stat.label}" />
         </div>
+        <div class="form-group">
+          <label>Suffix (e.g. +)</label>
+          <input type="text" name="stats.${i}.suffix" value="${stat.suffix || ''}" />
+        </div>
       `;
       statsContainer.appendChild(div);
     });
@@ -334,14 +363,14 @@ function setupFormListeners() {
   });
 
   document.getElementById('add-skill-btn').addEventListener('click', () => {
-    contentData.skills.items.push({ number: String(contentData.skills.items.length + 1).padStart(2, '0'), title: 'New Skill', description: '' });
+    contentData.skills.items.push({ number: String(contentData.skills.items.length + 1).padStart(2, '0'), title: 'New Skill', description: '', icon: 'sparkles', tags: [] });
     renderAdminForms();
     setupFormListeners();
     updateContentFromForm();
   });
 
   document.getElementById('add-service-btn').addEventListener('click', () => {
-    contentData.services.push({ icon: 'star', title: 'New Service', description: '' });
+    contentData.services.push({ icon: 'star', title: 'New Service', description: '', list: [] });
     renderAdminForms();
     setupFormListeners();
     updateContentFromForm();
@@ -364,7 +393,7 @@ function setupFormListeners() {
   });
 
   document.getElementById('add-exp-btn').addEventListener('click', () => {
-    contentData.experience.timeline.push({ year: '2026 — Present', title: 'New Role', description: '' });
+    contentData.experience.timeline.push({ year: '2026 — Present', title: 'New Role', description: '', badge: '', skills: [] });
     renderAdminForms();
     setupFormListeners();
     updateContentFromForm();
@@ -378,7 +407,7 @@ function setupFormListeners() {
   });
 
   document.getElementById('add-stat-btn').addEventListener('click', () => {
-    contentData.stats.push({ value: 0, label: 'New Stat' });
+    contentData.stats.push({ value: 0, label: 'New Stat', suffix: '' });
     renderAdminForms();
     setupFormListeners();
     updateContentFromForm();
@@ -405,7 +434,7 @@ function updateContentFromForm() {
       }
     }
     const lastKey = path[path.length - 1];
-    if (el.name.includes('.tags')) {
+    if (el.name.includes('.tags') || el.name.includes('.skills') || el.name.includes('.list')) {
       obj[lastKey] = el.value.split(',').map((t) => t.trim()).filter((t) => t);
     } else if (el.name.includes('.highlights')) {
       obj[lastKey] = el.value.split(',').map((h) => h.trim()).filter((h) => h);
