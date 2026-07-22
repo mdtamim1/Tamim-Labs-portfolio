@@ -1,0 +1,9 @@
+# Netlify Redirect Rules for Tamim Labs Portfolio
+
+# 1. Route secret /ta-mim to /ta-mim.html
+/ta-mim  /ta-mim.html  200!
+
+# 2. Block direct access to /admin, /login, and /admin.html -> Return 404 Not Found
+/admin       /404.html  404!
+/login       /404.html  404!
+/admin.html  /404.html  404!

@@ -5,8 +5,27 @@ const AUTH_KEY = 'admin_authenticated';
 
 let contentData = {};
 
+// Secret Route Guard for Obscurity & Local Fallback
+const SECRET_ROUTE_SLUG = 'ta-mim';
+
+function verifySecretAccess() {
+  const isAuth = localStorage.getItem(AUTH_KEY);
+  const path = window.location.pathname;
+  const urlParams = new URLSearchParams(window.location.search);
+
+  // Allow access if URL contains /ta-mim, query secret=ta-mim, or user is already authenticated
+  const isValidRoute = path.includes(SECRET_ROUTE_SLUG) || urlParams.get('secret') === SECRET_ROUTE_SLUG;
+
+  if (!isValidRoute && isAuth !== 'true') {
+    window.location.replace('404.html');
+    return false;
+  }
+  return true;
+}
+
 // Password Gate
 document.addEventListener('DOMContentLoaded', () => {
+  if (!verifySecretAccess()) return;
   checkAuth();
   setupPasswordForm();
   loadAdminContent();
